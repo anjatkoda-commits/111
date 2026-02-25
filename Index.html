@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8 Марта: Наш уютный девичник</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pastel-pink: #F7D9DA;
+            --pastel-lilac: #E2D1F9;
+            --pastel-blue: #D1E8E4;
+            --pastel-green: #D9EAD3;
+            --pastel-yellow: #FFF2CC;
+            --cream: #FFFBF2;
+            --soft-text: #5F5C5E; /* Приглушенный графитовый */
+            --accent-muted: #A68DAD;
+            --white-glass: rgba(255, 255, 255, 0.75);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--soft-text);
+            line-height: 1.6;
+            /* ФОН: Разноцветные нежные цветы */
+            background: 
+                linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)),
+                url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+
+        /* Навигация */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 20px 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--soft-text);
+            font-weight: 400;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-muted);
+            transform: translateY(-1px);
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-info {
+            background: var(--white-glass);
+            padding: 60px 40px;
+            border-radius: 60px 5px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.5);
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 8vw, 4rem);
+            color: var(--accent-muted);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 35px;
+            color: #888;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: var(--pastel-lilac);
+            color: var(--soft-text);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .btn:hover {
+            background: var(--pastel-pink);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transform: scale(1.05);
+        }
+
+        /* Секции */
+        section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-card {
+            background: var(--white-glass);
+            padding: 50px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            margin-bottom: 40px;
+        }
+
+        .title-group {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title-group h2 {
+            font-size: 2.5rem;
+            color: var(--accent-muted);
+        }
+
+        /* Карточки программы */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.4s;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            opacity: 0.9;
+        }
+
+        .card-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .card-content h3 {
+            color: var(--accent-muted);
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+        }
+
+        /* Вино */
+        .wine-accent {
+            margin-top: 40px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            background: rgba(247, 217, 218, 0.4);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .wine-accent img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        /* Форма голосования */
+        .vote-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .vote-form select {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            background: white;
+            color: var(--soft-text);
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255,255,255,0.5);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .stats-table th {
+            background: var(--pastel-blue);
+            padding: 15px;
+            font-weight: 600;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .stats-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+        }
+
+        /* Контакты */
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--white-glass);
+            margin-top: 50px;
+            border-radius: 100px 100px 0 0;
+        }
+
+        .footer h2 { margin-bottom: 20px; color: var(--accent-muted); }
+
+        @media (max-width: 768px) {
+            .hero-info { padding: 40px 20px; }
+            .section-card { padding: 30px 20px; }
+            .nav-container { gap: 10px; font-size: 0.7rem; }
+            .wine-accent { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#home">Начало</a>
+            <a href="#about">Мы</a>
+            <a href="#options">Планы</a>
+            <a href="#vote">Голос</a>
+            <a href="#contacts">Инфо</a>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-info">
+            <p>Весенняя встреча</p>
+            <h1>Цветы, Смех и Дружба</h1>
+            <a href="#vote" class="btn">Я ОБЯЗАТЕЛЬНО БУДУ</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-card">
+            <div class="title-group">
+                <h2>Наша История</h2>
+            </div>
+            <p style="text-align: center; font-size: 1.1rem; max-width: 800px; margin: 0 auto; color: #777;">
+                Мы — мамы, которых сблизила школа, но подружили общие интересы. Нас можно встретить в тихих залах музеев, на заснеженных лыжных трассах или скользящими по льду катка. Мы обожаем обсуждать всё на свете в уютных кафе и всегда рады заглянуть друг к другу на огонек. Этот девичник — наш повод еще раз сказать спасибо за эту дружбу!
+            </p>
+        </div>
+    </section>
+
+    <section id="options">
+        <div class="section-card">
+            <div class="title-group">
+                <h2>Как отпразднуем?</h2>
+            </div>
+            <div class="options-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&q=80&w=600" alt="Games">
+                    <div class="card-content">
+                        <h3>Игровой вечер</h3>
+                        <p>«Письма призрака», «Коднеймс», «Концепт» — азарт и море эмоций гарантированы.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&q=80&w=600" alt="Rat Dumplings">
+                    <div class="card-content">
+                        <h3>Посиделки с крысами</h3>
+                        <p>Веселый мастер-класс: готовим большие домашние пельмени в форме симпатичных крыс.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&q=80&w=600" alt="Music">
+                    <div class="card-content">
+                        <h3>Музыкальный Квиз</h3>
+                        <p>Поем, угадываем любимые хиты и просто наслаждаемся моментом.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wine-accent">
+                <img src="https://images.unsplash.com/photo-1558001373-7b93ee48ffa0?auto=format&fit=crop&q=80&w=200" alt="Wine">
+                <p style="font-style: italic;">И, конечно, весь вечер нас будет сопровождать холодное, искрящееся игристое вино в изящных бокалах.</p>
+                <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=200" alt="Wine">
+            </div>
+        </div>
+    </section>
+
+    <section id="vote">
+        <div class="section-card">
+            <div class="title-group">
+                <h2>Твой выбор</h2>
+            </div>
+            <form id="voteForm" class="vote-form">
+                <select id="userName" required>
+                    <option value="">Кто ты?</option>
+                    <option value="Анна">Анна</option>
+                    <option value="Елена">Елена</option>
+                    <option value="Татьяна">Татьяна</option>
+                    <option value="Галина">Галина</option>
+                    <option value="Александра">Александра</option>
+                    <option value="Ирина">Ирина</option>
+                    <option value="Людмила">Людмила</option>
+                    <option value="Екатерина">Екатерина</option>
+                </select>
+                <select id="userChoice" required>
+                    <option value="Настольные игры">Настольные игры</option>
+                    <option value="МК Крысы">Посиделки с крысами</option>
+                    <option value="Викторина">Музыкальный квиз</option>
+                </select>
+                <select id="userDate" required>
+                    <option value="7 марта">7 марта</option>
+                    <option value="9 марта">9 марта</option>
+                </select>
+                <select id="userTime" required>
+                    <option value="15:00">15:00</option>
+                    <option value="17:00">17:00</option>
+                </select>
+                <button type="submit" class="btn" style="border:none; cursor:pointer; width:100%; grid-column: 1 / -1;">ПРОГОЛОСОВАТЬ</button>
+            </form>
+
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>Имя</th>
+                        <th>Активность</th>
+                        <th>Дата и время</th>
+                    </tr>
+                </thead>
+                <tbody id="statsBody">
+                    <!-- Заполняется JS -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer id="contacts" class="footer">
+        <h2>Жду вас, мои дорогие!</h2>
+        <p style="font-size: 1.3rem; letter-spacing: 1px; color: #999;">📍 ул. Федорова, дом 6\1</p>
+        <p style="font-size: 1.3rem; margin-top: 5px; color: #999;">📞 386-88-86</p>
+        <div style="margin-top: 30px; opacity: 0.6; font-size: 2rem;">🌸 🥂 🌸</div>
+    </footer>
+
+    <script>
+        const participants = [
+            { name: "Анна", choice: "-", when: "-" },
+            { name: "Елена", choice: "-", when: "-" },
+            { name: "Татьяна", choice: "-", when: "-" },
+            { name: "Галина", choice: "-", when: "-" },
+            { name: "Александра", choice: "-", when: "-" },
+            { name: "Ирина", choice: "-", when: "-" },
+            { name: "Людмила", choice: "-", when: "-" },
+            { name: "Екатерина", choice: "-", when: "-" }
+        ];
+
+        function updateTable() {
+            const body = document.getElementById('statsBody');
+            body.innerHTML = '';
+            participants.forEach(p => {
+                body.innerHTML += `
+                    <tr>
+                        <td><strong>${p.name}</strong></td>
+                        <td style="color: ${p.choice !== '-' ? '#A68DAD' : '#ccc'}">${p.choice}</td>
+                        <td>${p.when}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        document.getElementById('voteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('userName').value;
+            const choice = document.getElementById('userChoice').value;
+            const date = document.getElementById('userDate').value;
+            const time = document.getElementById('userTime').value;
+
+            const p = participants.find(x => x.name === name);
+            if(p) {
+                p.choice = choice;
+                p.when = date + " в " + time;
+                updateTable();
+                alert('Ура! Твой выбор принят 🥂');
+            }
+        });
+
+        updateTable();
+    </script>
+</body>
+</html>
